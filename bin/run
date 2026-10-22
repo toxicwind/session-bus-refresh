@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# session-bus-refresh — local driver for the refresh/rejoin helper on awrawr-pc.
+# Usage: bin/run <step>   (step: seed | stale | append2 | lww | idem | clamp)
+# Each invocation is one stateless bridge round trip via the awrawr-mcp exec helper.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec python3 driver.py "$@"

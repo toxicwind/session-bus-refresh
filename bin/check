@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# session-bus-refresh — self-test gate (PASS/FAIL).
+# Structural integrity check only: both Python sources must byte-compile cleanly.
+# (The live driver invokes the awrawr-mcp bridge helper + an external workspace path,
+#  so a fast gate checks syntax/import health rather than making live round trips.)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== session-bus-refresh check: start =="
+command -v python3 >/dev/null 2>&1 || { echo "FAIL: python3 not found"; exit 1; }
+
+python3 -m py_compile driver.py refresh_rejoin_cursor.py \
+  && echo "py_compile: OK" \
+  || { echo "FAIL: py_compile"; exit 1; }
+
+echo "== session-bus-refresh check: PASS =="
